@@ -1,8 +1,14 @@
 README.md
+部署指南.md
 schema.sql
 wrangler.toml
 wrangler.example.toml
+wrangler.jsonc
+worker.js
 .dev.vars
 .dev.vars.example
 .gitignore
+.assetsignore
+.git
+node_modules
 functions

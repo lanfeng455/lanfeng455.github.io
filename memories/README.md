@@ -14,6 +14,12 @@
 >
 > **完全零基础、需要照着点？请看 [部署指南.md](./部署指南.md)。**  
 > 下面的第 3 节是速查版，详细解释和报错排查都在部署指南里。
+>
+> **如果 Create application 菜单没有 Pages**，请看部署指南的 **4.5 Workers 路线**。  
+> 项目已经包含 `memories/worker.js` 和 `memories/wrangler.jsonc`，可以直接用 Workers Static Assets 部署。
+>
+> **Workers 的 Access 快速弹窗只有 Cloudflare account / Email domain**，不能直接填单个邮箱。  
+> 先选 **Cloudflare account** 完成创建，然后去 **Zero Trust → Access → Applications → Policies** 添加 `Allow + Emails` 策略，详见部署指南 4.7。
 
 ---
 
@@ -63,6 +69,8 @@ memories/
 ├─ admin.html                 # 站长审核页
 ├─ admin.css
 ├─ admin.js
+├─ worker.js                  # Workers Static Assets 入口
+├─ wrangler.jsonc             # Workers 部署配置
 ├─ schema.sql                 # D1 表结构
 ├─ 部署指南.md                # 零基础部署步骤
 ├─ wrangler.example.toml      # Pages / D1 / R2 配置示例
@@ -88,6 +96,9 @@ memories/
 
 > **第一次部署、完全没接触过 Cloudflare？先看 [部署指南.md](./部署指南.md)。**  
 > 下面是给已经理解流程的人看的速查版。
+>
+> **Cloudflare 新 UI 可能没有 Pages 入口**：这时用部署指南的 **4.5 Workers 路线**。  
+> Workers 路线不需要 Pages 的 `wrangler.example.toml`，而是使用 `memories/wrangler.jsonc` + `memories/worker.js`。
 
 ### 3.1 创建 R2 和 D1
 
@@ -185,12 +196,19 @@ ADMIN_EMAIL=you@example.com
 npx wrangler d1 execute memories-db --local --file=schema.sql
 ```
 
-本地运行：
+本地运行（Pages 路线）：
 
 ```bash
 npx wrangler pages dev .
 ```
 
+Workers 路线本地运行：
+
+```bash
+npx wrangler dev
+```
+
+Workers 本地开发需要在 `wrangler.jsonc` 里补 D1/R2 绑定，或通过 Wrangler 参数传入。  
 本地数据默认保存在 `.wrangler/state`。
 
 ---
