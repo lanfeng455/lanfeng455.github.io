@@ -1,0 +1,27 @@
+# Cloudflare Pages 项目配置示例
+#
+# 复制为 wrangler.toml 后再填写真实值：
+#   cp wrangler.example.toml wrangler.toml
+#
+# Dashboard 部署不需要这个文件；它主要用于 wrangler pages dev / pages deploy。
+#
+# 使用前需要：
+# 1. 创建 D1 数据库，把 database_id 换成真实值
+# 2. 创建私有 R2 bucket，确认 bucket_name
+# 3. 在 Pages 项目里设置 ADMIN_EMAIL secret
+
+name = "memories"
+compatibility_date = "2026-12-03"
+pages_build_output_dir = "."
+
+[vars]
+ENVIRONMENT = "production"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "memories-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "memories-media"

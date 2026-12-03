@@ -1,0 +1,4 @@
+# 复制为 .dev.vars 后填写，仅本地开发使用
+ENVIRONMENT=development
+DEV_EMAIL=you@example.com
+ADMIN_EMAIL=you@example.com

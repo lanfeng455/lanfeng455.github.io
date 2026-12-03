@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>回忆录管理 · 澜莓凤梨酥</title>
+
+<meta name="theme-color" content="#0d0f14">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+
+</head>
+
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="ambient ambient--one" aria-hidden="true"></div>
+<div class="ambient ambient--two" aria-hidden="true"></div>
+
+<header class="topbar is-scrolled">
+    <a class="brand" href="./" aria-label="回到回忆录">
+        <span class="brand-mark">澜</span>
+        <span class="brand-text">
+            <strong>澜莓凤梨酥</strong>
+            <em>回忆录</em>
+        </span>
+    </a>
+
+    <div class="topbar-actions">
+        <span class="privacy-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="10" rx="2"></rect>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+            </svg>
+            仅站长可见
+        </span>
+        <a class="btn btn--ghost btn--small" href="./">回到回忆录</a>
+    </div>
+</header>
+
+<main class="admin-main">
+
+    <div class="admin-head">
+        <p class="section-kicker">/ MODERATION</p>
+        <h1>回忆录管理</h1>
+        <p>审核朋友提交的照片、视频和文字。通过后才会出现在相册里。</p>
+    </div>
+
+    <div class="admin-tabs" role="group" aria-label="审核状态">
+        <button class="filter is-active" type="button" data-status="pending">待审核</button>
+        <button class="filter" type="button" data-status="approved">已通过</button>
+        <button class="filter" type="button" data-status="rejected">已拒绝</button>
+        <button class="filter" type="button" data-status="all">全部</button>
+    </div>
+
+    <div class="admin-list" id="admin-list"></div>
+    <div class="admin-status" id="admin-status" hidden></div>
+
+</main>
+
+<footer class="footer">
+    <a href="./">← 回到回忆录</a>
+    <span>仅站长可见</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="admin.js"></script>
+
+</body>
+
+</html>

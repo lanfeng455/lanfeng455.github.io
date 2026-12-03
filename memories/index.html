@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>朋友们的回忆 · 澜莓凤梨酥</title>
+
+<meta name="description" content="仅限好友的私人回忆录。">
+<meta name="theme-color" content="#0d0f14">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ===== 背景 ===== -->
+<div class="grain" aria-hidden="true"></div>
+<div class="ambient ambient--one" aria-hidden="true"></div>
+<div class="ambient ambient--two" aria-hidden="true"></div>
+
+<!-- ===== 顶栏 ===== -->
+<header class="topbar" id="topbar">
+    <a class="brand" href="./" aria-label="回到回忆录首页">
+        <span class="brand-mark">澜</span>
+        <span class="brand-text">
+            <strong>澜莓凤梨酥</strong>
+            <em>回忆录</em>
+        </span>
+    </a>
+
+    <div class="topbar-actions">
+        <span class="privacy-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="10" rx="2"></rect>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+            </svg>
+            仅好友可见
+        </span>
+        <button class="btn btn--ghost btn--small" id="open-submit-top" type="button">
+            投稿
+        </button>
+    </div>
+</header>
+
+<main>
+
+    <!-- ===== 页头 ===== -->
+    <section class="page-head">
+        <div class="page-head__inner">
+
+            <div class="page-head__copy">
+                <p class="page-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <rect x="5" y="10" width="14" height="10" rx="2"></rect>
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                    </svg>
+                    仅好友可见 · 邮箱验证进入
+                </p>
+
+                <h1>朋友们的回忆</h1>
+
+                <p class="page-stats">
+                    <span><strong id="stat-count">7</strong> 段回忆</span>
+                    <span><strong id="stat-years">3</strong> 个年份</span>
+                    <span><strong id="stat-friends">6</strong> 位朋友</span>
+                </p>
+            </div>
+
+            <div class="page-head__actions">
+                <button class="btn btn--primary" id="open-submit" type="button">
+                    写下我的回忆 <span aria-hidden="true">→</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== 相册 + 时间轴 ===== -->
+    <div class="content-shell">
+
+        <section class="album-section" aria-labelledby="album-title">
+
+            <div class="album-head">
+                <div class="album-title-wrap">
+                    <h2 id="album-title">相册</h2>
+                    <span id="album-count">7 段回忆</span>
+                </div>
+
+                <div class="album-controls">
+                    <div class="filters" role="group" aria-label="筛选回忆">
+                        <button class="filter is-active" type="button" data-filter="all">全部</button>
+                        <button class="filter" type="button" data-filter="image">照片</button>
+                        <button class="filter" type="button" data-filter="video">视频</button>
+                    </div>
+                    <button class="sort-toggle" id="sort-toggle" type="button" aria-label="切换排序">
+                        最新在前 <span aria-hidden="true">↓</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="album-grid" id="album-grid"></div>
+            <div class="album-status" id="album-status" hidden></div>
+            <div class="album-empty" id="album-empty" hidden></div>
+
+        </section>
+
+        <aside class="timeline-panel" aria-labelledby="timeline-title">
+            <div class="timeline-head">
+                <h2 id="timeline-title">时间轴</h2>
+                <span id="timeline-count">7</span>
+            </div>
+            <div class="timeline-mini" id="timeline-list"></div>
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- ===== 页脚 ===== -->
+<footer class="footer">
+    <a href="https://lanfeng455.github.io/">← 回到主站</a>
+    <span>仅好友可见 · 请勿外传</span>
+    <span class="footer-demo">静态预览 · 投稿接口待接入</span>
+</footer>
+
+<!-- ===== 回忆详情弹窗 ===== -->
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="回忆详情" aria-hidden="true">
+
+    <div class="detail__backdrop" data-close-detail></div>
+
+    <div class="detail__panel">
+
+        <button class="detail__close" id="detail-close" type="button" aria-label="关闭详情">×</button>
+
+        <div class="detail__media">
+            <div class="detail__media-stage" id="detail-media"></div>
+
+            <button class="detail__nav detail__nav--prev" id="detail-prev" type="button" aria-label="上一段回忆">‹</button>
+            <button class="detail__nav detail__nav--next" id="detail-next" type="button" aria-label="下一段回忆">›</button>
+        </div>
+
+        <div class="detail__body">
+            <div class="detail__meta">
+                <span class="detail__author" id="detail-author"></span>
+            </div>
+
+            <p class="detail__message" id="detail-message"></p>
+
+            <div class="detail__footer">
+                <span id="detail-location"></span>
+                <time id="detail-date"></time>
+            </div>
+
+            <div class="detail__counter" id="detail-counter"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===== 投稿弹窗 ===== -->
+<div class="modal" id="submit-modal" aria-hidden="true">
+
+    <div class="modal__backdrop" data-close-submit></div>
+
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="submit-title">
+
+        <button class="modal__close" type="button" data-close-submit aria-label="关闭投稿窗口">×</button>
+
+        <div class="modal__head" id="submit-head">
+            <p class="section-kicker">/ NEW MEMORY</p>
+            <h2 id="submit-title">写下我的回忆</h2>
+            <p>图片或视频，加上一段可选的介绍。</p>
+        </div>
+
+        <form class="submit-form" id="submit-form" novalidate>
+
+            <div class="field-row">
+                <label class="field">
+                    <span>你的昵称</span>
+                    <input type="text" name="author" maxlength="24" placeholder="怎么称呼你？" autocomplete="nickname" required>
+                </label>
+
+                <label class="field">
+                    <span>回忆的日期</span>
+                    <input type="date" name="date" required>
+                </label>
+            </div>
+
+            <label class="field">
+                <span>想说的话 <em>可选</em></span>
+                <textarea name="message" rows="4" maxlength="300" placeholder="可以留空。"></textarea>
+            </label>
+
+            <div class="field">
+                <span class="field-label">照片或视频 <em>必填</em></span>
+
+                <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="选择照片或视频">
+                    <input type="file" id="file-input" accept="image/*,video/*" hidden>
+
+                    <div class="dropzone__empty" id="dropzone-empty">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                            <path d="M12 16V4"></path>
+                            <path d="m7 9 5-5 5 5"></path>
+                            <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+                        </svg>
+                        <strong>点击选择，或把文件拖到这里</strong>
+                        <span>图片 ≤ 15 MB · 视频 ≤ 50 MB</span>
+                    </div>
+
+                    <div class="dropzone__preview" id="dropzone-preview" hidden>
+                        <img id="preview-image" alt="所选图片预览" hidden>
+                        <video id="preview-video" playsinline muted hidden></video>
+                        <div class="preview-meta">
+                            <span id="preview-name"></span>
+                            <button type="button" id="remove-file">移除</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <label class="checkbox">
+                <input type="checkbox" name="consent" required>
+                <span>我确认这是可以分享给朋友们的回忆。</span>
+            </label>
+
+        </form>
+
+        <p class="form-note" id="form-note">
+            当前为静态预览，表单不会真正上传文件。接入 Cloudflare 后即可真实投稿。
+        </p>
+
+        <div class="form-actions" id="form-actions">
+            <button class="btn btn--primary btn--full" type="submit" form="submit-form" id="submit-button">
+                提交回忆 <span aria-hidden="true">→</span>
+            </button>
+        </div>
+
+        <div class="submit-success" id="submit-success" hidden>
+            <div class="submit-success__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="m5 12 4 4L19 6"></path>
+                </svg>
+            </div>
+            <h3>收到了，谢谢你。</h3>
+            <p id="submit-success-text">静态预览：接入 Cloudflare 后，内容会先审核，再出现在相册里。</p>
+            <button class="btn btn--primary" type="button" id="success-close">
+                回到相册
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===== 提示 ===== -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
