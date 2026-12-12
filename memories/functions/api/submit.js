@@ -4,6 +4,7 @@ import {
     extensionForMime,
     getAccessEmail,
     getClientIp,
+    isAdmin,
     isAllowedMime,
     isFile,
     isValidDate,
@@ -26,6 +27,8 @@ export async function onRequestPost({ request, env }) {
     if (!email) {
         return error("请先通过好友验证", 401);
     }
+
+    const admin = isAdmin(email, env);
 
     let form;
 
@@ -68,16 +71,20 @@ export async function onRequestPost({ request, env }) {
 
     const emailHash = await sha256Hex(`email:${email}`);
     const ipHash = await sha256Hex(`ip:${getClientIp(request)}`);
-    const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
 
-    const recent = await env.DB.prepare(
-        "SELECT COUNT(*) AS count FROM memories WHERE email_hash = ? AND created_at > ?"
-    )
-        .bind(emailHash, oneDayAgo)
-        .first();
+    // 管理员不受每日投稿次数限制；文件大小限制仍然生效。
+    if (!admin) {
+        const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
 
-    if (Number(recent?.count || 0) >= MAX_SUBMISSIONS_PER_DAY) {
-        return error("今天投稿次数已达上限，请明天再来", 429);
+        const recent = await env.DB.prepare(
+            "SELECT COUNT(*) AS count FROM memories WHERE email_hash = ? AND created_at > ?"
+        )
+            .bind(emailHash, oneDayAgo)
+            .first();
+
+        if (Number(recent?.count || 0) >= MAX_SUBMISSIONS_PER_DAY) {
+            return error("今天投稿次数已达上限，请明天再来", 429);
+        }
     }
 
     const id = crypto.randomUUID();
