@@ -7,6 +7,7 @@
 import { error } from "./functions/api/_utils.js";
 import { onRequestGet as getMemories } from "./functions/api/memories.js";
 import { onRequestPost as submitMemory } from "./functions/api/submit.js";
+import { onRequestGet as getWhoami } from "./functions/api/whoami.js";
 import { onRequestGet as getMedia } from "./functions/api/media/[key].js";
 import { onRequestGet as listAdmin } from "./functions/api/admin/list.js";
 import { onRequestPost as moderateAdmin } from "./functions/api/admin/moderate.js";
@@ -22,6 +23,10 @@ export default {
 
         if (path === "/api/submit" && request.method === "POST") {
             return submitMemory({ request, env, ctx, params: {} });
+        }
+
+        if (path === "/api/whoami" && request.method === "GET") {
+            return getWhoami({ request, env, ctx, params: {} });
         }
 
         if (path.startsWith("/api/media/") && request.method === "GET") {
