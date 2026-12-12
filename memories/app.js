@@ -134,6 +134,7 @@ async function init() {
     bindFileDrop();
     bindGlobalKeys();
     bindScrollSync();
+    bindSpotlight();
 
     await loadAndRender();
 }
@@ -302,21 +303,29 @@ function renderAlbum(items) {
         tile.style.animationDelay = `${Math.min(index * 28, 210)}ms`;
         tile.setAttribute(
             "aria-label",
-            `查看 ${memory.author} 的回忆，${formatDate(memory.date)}`
+            `查看 ${formatDate(memory.date)} 的回忆`
         );
+        tile.title = memory.message || "";
 
         tile.innerHTML = `
-            ${thumb
-                ? `<img
-                        src="${escapeAttr(thumb)}"
-                        alt="${escapeAttr(memory.media.alt || `${memory.author}的回忆`)}"
-                        loading="lazy"
-                        decoding="async"
-                    >`
-                : `<span class="album-tile__fallback" aria-hidden="true">▶</span>`}
-            ${isVideo ? `<span class="album-tile__type">VIDEO</span><span class="album-tile__play" aria-hidden="true">▶</span>` : ""}
-            <span class="album-tile__author">${escapeHtml(memory.author)}</span>
-            <span class="album-tile__date">${formatMonthDay(memory.date)}</span>
+            <span class="album-tile__frame">
+                ${thumb
+                    ? `<img
+                            src="${escapeAttr(thumb)}"
+                            alt="${escapeAttr(memory.media.alt || `${memory.author}的回忆`)}"
+                            loading="lazy"
+                            decoding="async"
+                        >`
+                    : `<span class="album-tile__fallback" aria-hidden="true">▶</span>`}
+                ${isVideo ? `<span class="album-tile__type">VIDEO</span><span class="album-tile__play" aria-hidden="true">▶</span>` : ""}
+            </span>
+
+            <span class="album-tile__plaque">
+                ${memory.message ? `<span class="album-tile__caption">${escapeHtml(memory.message)}</span>` : ""}
+                <span class="album-tile__meta">
+                    <span class="album-tile__date">${formatDate(memory.date)}</span>
+                </span>
+            </span>
         `;
 
         fragment.appendChild(tile);
@@ -328,8 +337,13 @@ function renderAlbum(items) {
     addTile.setAttribute("data-open-submit", "");
     addTile.style.animationDelay = `${Math.min(items.length * 28, 210)}ms`;
     addTile.innerHTML = `
-        <span class="album-tile__plus" aria-hidden="true">+</span>
-        <span>写下我的回忆</span>
+        <span class="album-tile__frame album-tile__frame--add">
+            <span class="album-tile__plus" aria-hidden="true">+</span>
+        </span>
+        <span class="album-tile__plaque">
+            <span class="album-tile__caption">写下我的回忆</span>
+            <span class="album-tile__meta"><span>点击投稿</span></span>
+        </span>
     `;
     fragment.appendChild(addTile);
 
@@ -374,7 +388,7 @@ function renderTimeline(items) {
             item.dataset.id = memory.id;
             item.setAttribute(
                 "aria-label",
-                `查看 ${formatDate(memory.date)} ${memory.author} 的回忆`
+                `查看 ${formatDate(memory.date)} 的回忆`
             );
 
             if (memory.id === state.activeId) {
@@ -384,7 +398,7 @@ function renderTimeline(items) {
             item.innerHTML = `
                 <span class="timeline-item__text">
                     <span class="timeline-item__date" data-year="${year}">${formatMonthDay(memory.date)}</span>
-                    <span class="timeline-item__author">${escapeHtml(memory.author)}</span>
+                    ${memory.message ? `<span class="timeline-item__caption">${escapeHtml(memory.message)}</span>` : ""}
                 </span>
                 ${thumb
                     ? `<img class="timeline-item__thumb" src="${escapeAttr(thumb)}" alt="" loading="lazy" decoding="async">`
@@ -418,24 +432,13 @@ function updateCounts(items) {
 }
 
 function updateStats() {
-    const total = memories.length;
-    const years = new Set(memories.map(memory => memory.date.slice(0, 4))).size;
-    const friends = new Set(memories.map(memory => memory.author)).size;
-
     const count = $("#stat-count");
-    const yearCount = $("#stat-years");
-    const friendCount = $("#stat-friends");
-
-    if (count) count.textContent = String(total);
-    if (yearCount) yearCount.textContent = String(years);
-    if (friendCount) friendCount.textContent = String(friends);
+    if (count) count.textContent = String(memories.length);
 }
 
 function setStatsPlaceholder() {
-    ["#stat-count", "#stat-years", "#stat-friends"].forEach(selector => {
-        const element = $(selector);
-        if (element) element.textContent = "—";
-    });
+    const count = $("#stat-count");
+    if (count) count.textContent = "—";
 }
 
 function showLoading() {
@@ -561,6 +564,29 @@ function setActiveTimeline(id) {
 function bindScrollSync() {
     window.addEventListener("scroll", requestScrollSync, { passive: true });
     window.addEventListener("resize", requestScrollSync, { passive: true });
+}
+
+function bindSpotlight() {
+    const spotlight = $(".spotlight");
+    if (!spotlight) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
+    let frame = null;
+
+    window.addEventListener("pointermove", event => {
+        const x = event.clientX;
+        const y = event.clientY;
+
+        if (frame) return;
+
+        frame = requestAnimationFrame(() => {
+            frame = null;
+            spotlight.style.setProperty("--spot-x", `${x}px`);
+            spotlight.style.setProperty("--spot-y", `${y}px`);
+        });
+    }, { passive: true });
 }
 
 function requestScrollSync() {

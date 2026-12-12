@@ -1,0 +1,467 @@
+/* ========================================
+   关于我 · 详情页 v2
+   复古手账/文章风格，高对比度
+   ======================================== */
+
+:root {
+    --page-bg: #E69A8E;          /* about panel 原色 */
+    --ink: #2B2A28;
+    --ink-soft: rgba(43,42,40,.62);
+    --accent: #A33B2C;           /* 深砖红：高亮/强调 */
+    --card: #FDF9F4;             /* 暖白卡片 */
+    --serif: "Noto Serif CJK SC", "Songti SC", "STSong", "Cormorant Garamond", serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    background: var(--page-bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.75;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+}
+
+/* 数字加粗但保持衬线字族 */
+b, time, [class*="date"], [class*="num"], strong, .side-title {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+    font-weight: 500;
+}
+
+/* ========================================
+   进入过渡
+   全屏矩形 cover 初始就 translateX(0) 覆盖住（和主页面 overlay 视觉无缝）
+   JS 双层 rAF 触发 translateX(100%) 向右滑出露出内容
+   ======================================== */
+.page-enter {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.enter-circle {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--page-bg);
+    transform: translateX(0);
+    transition: transform 600ms cubic-bezier(.22,1,.36,1);
+}
+.enter-circle.is-shrinking { transform: translateX(100%); }
+/* 返回主页：cover 从右侧滑入覆盖，背景改主页色 */
+.enter-circle.is-leaving {
+    background: #F5F2EC;
+    transform: translateX(100%);
+    transition: none;
+}
+.enter-circle.is-leaving.animate {
+    transition: transform 600ms cubic-bezier(.22,1,.36,1), background 600ms ease;
+    transform: translateX(0);
+}
+
+/* ========================================
+   布局：左右两栏，减少下拉
+   ======================================== */
+.page-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 48px 80px;
+    animation: pageFadeIn 800ms ease 350ms both;
+}
+
+@keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================
+   返回按钮
+   ======================================== */
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 4px;
+    border: 1.5px solid var(--ink);
+    padding: 8px 18px;
+    border-radius: 999px;
+    transition: background 250ms ease, color 250ms ease, gap 250ms ease;
+    margin-bottom: 36px;
+}
+
+.back-btn:hover { background: var(--ink); color: var(--card); gap: 14px; }
+.back-arrow { font-size: 16px; }
+
+/* ========================================
+   标题
+   ======================================== */
+.page-header { margin-bottom: 48px; }
+
+.page-sub {
+    display: block;
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+}
+
+.page-title {
+    font-size: clamp(48px, 7vw, 104px);
+    font-weight: 500;
+    letter-spacing: 10px;
+    line-height: 1;
+}
+
+.header-rule {
+    width: 100%;
+    height: 2px;
+    background: var(--ink);
+    margin-top: 20px;
+}
+
+/* ========================================
+   通用 block
+   ======================================== */
+.block { margin-bottom: 56px; }
+
+.block-title {
+    font-size: clamp(18px, 1.8vw, 24px);
+    font-weight: 500;
+    letter-spacing: 4px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+}
+
+.block-title .en {
+    font-size: clamp(11px, 1vw, 14px);
+    color: var(--ink-soft);
+    letter-spacing: 3px;
+}
+
+/* ========================================
+   Bio：左大文本 + 右侧栏（实验性布局，一屏看完）
+   ======================================== */
+.block-bio {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 48px;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    padding: 44px 48px;
+    box-shadow: 8px 8px 0 var(--ink);
+}
+
+.bio-main { font-size: clamp(15px, 1.3vw, 18px); line-height: 1.95; }
+
+.bio-lead {
+    font-size: clamp(20px, 1.8vw, 26px);
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid var(--ink-soft);
+}
+
+.bio-main p { margin-bottom: 14px; }
+
+/* 高亮：关键词 */
+.bio-main strong {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.bio-main em {
+    font-style: normal;
+    border-bottom: 2px dashed var(--accent);
+    padding-bottom: 1px;
+    color: var(--accent);
+}
+
+/* 右侧栏 */
+.bio-side { display: flex; flex-direction: column; gap: 28px; }
+
+.side-block h3 {
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--ink-soft);
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+}
+
+.side-block ul { list-style: none; padding: 0; }
+.side-block li {
+    font-size: 14px;
+}
+
+/* 技能两栏 */
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap-x: 12px;
+}
+.side-block li::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    margin-right: 10px;
+    flex-shrink: 0;
+    border-radius: 2px;
+}
+
+.side-block li {
+    display: flex;
+    align-items: center;   /* 方块和文字垂直居中对齐 */
+    line-height: 1.7;
+}
+
+.tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag-row span {
+    display: inline-block;
+    padding: 3px 12px;
+    border: 1.5px solid var(--accent);
+    font-size: 12px;
+    letter-spacing: 1px;
+    background: var(--accent);
+    color: var(--card);
+}
+
+/* ========================================
+   拍立得剪贴簿
+   复古手账风：白框 + 倾斜 + 微重叠 + 硬阴影
+   ======================================== */
+.block-polaroids {
+    position: relative;
+    margin-bottom: 56px;
+}
+
+.polaroid-strip {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0;
+    padding: 40px 20px;
+}
+
+.polaroid {
+    position: relative;
+    width: clamp(180px, 20vw, 240px);
+    background: var(--card);
+    padding: 14px 14px 36px;   /* 底部留 caption 空间 */
+    border: 1.5px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    transition: transform 300ms ease, box-shadow 300ms ease, z-index 0s;
+    cursor: default;
+}
+
+.polaroid img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+    border: 1px solid var(--ink-soft);
+}
+
+.polaroid figcaption {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    right: 14px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--ink-soft);
+    font-family: var(--serif);
+}
+
+/* 三张各自不同的角度 + 位置 */
+.polaroid.p1 {
+    transform: rotate(-6deg) translateY(10px);
+    z-index: 3;
+}
+.polaroid.p2 {
+    transform: rotate(+4deg) translateY(-6px);
+    z-index: 2;
+    margin-left: -30px;   /* 和 p1 轻微重叠 */
+}
+.polaroid.p3 {
+    transform: rotate(-3deg) translateY(14px);
+    z-index: 1;
+    margin-left: -30px;   /* 和 p2 轻微重叠 */
+}
+
+/* hover：摆正、上浮、阴影加深 */
+.polaroid:hover {
+    transform: rotate(0deg) translateY(-10px) scale(1.04);
+    box-shadow: 10px 14px 0 var(--ink);
+    z-index: 10;
+}
+
+/* ========================================
+   激发我的（横向 banner）
+   ======================================== */
+.block-inspiration {
+    background: rgba(253,249,244,.5);
+    border: 1.5px dashed var(--ink-soft);
+    border-radius: 12px;
+    padding: 36px 40px;
+}
+
+.insp-banner {
+    display: flex;
+    gap: 32px;
+    justify-content: space-around;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.insp-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.insp-item img {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--ink);
+}
+
+.insp-item span {
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.quote-row { display: flex; flex-direction: column; gap: 14px; }
+
+.quote-row p {
+    font-size: clamp(14px, 1.1vw, 17px);
+    line-height: 1.85;
+    padding-left: 16px;
+    border-left: 3px solid var(--accent);
+}
+
+.quote-row span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--ink-soft);
+    margin-top: 3px;
+}
+
+/* ========================================
+   最近动态（最下面）
+   ======================================== */
+.block-now {
+    background: var(--ink);
+    color: var(--card);
+    border-radius: 12px;
+    padding: 36px 40px;
+}
+
+.block-now .block-title { color: var(--card); }
+.block-now .block-title .en { color: rgba(253,249,244,.55); }
+
+.now-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.now-card {
+    border-right: 1px solid rgba(253,249,244,.25);
+    padding-right: 24px;
+}
+
+.now-card:last-child { border-right: none; padding-right: 0; }
+
+.now-card h3 {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.now-card p {
+    font-size: clamp(14px, 1.1vw, 17px);
+    line-height: 1.7;
+    color: var(--card);
+}
+
+.now-card em {
+    font-style: normal;
+    color: var(--page-bg);
+    font-weight: 500;
+}
+
+.now-card a {
+    color: var(--page-bg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+.page-footer {
+    margin-top: 64px;
+    padding-top: 20px;
+    border-top: 1px solid var(--ink);
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-align: right;
+}
+
+/* ========================================
+   响应式
+   ======================================== */
+@media (max-width: 880px) {
+    .page-wrap { padding: 40px 24px 60px; }
+    .block-bio { grid-template-columns: 1fr; padding: 28px 24px; gap: 32px; box-shadow: 6px 6px 0 var(--ink); }
+
+    .polaroid-strip { flex-wrap: wrap; gap: 20px; padding: 20px 10px; }
+    .polaroid.p1, .polaroid.p2, .polaroid.p3 {
+        margin-left: 0;
+        transform: rotate(0deg);
+    }
+
+    .now-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .now-card { border-right: none; padding-right: 0; border-bottom: 1px solid rgba(253,249,244,.25); padding-bottom: 20px; }
+    .now-card:last-child { border-bottom: none; padding-bottom: 0; }
+}
+
+@media (max-width: 560px) {
+    .now-grid { grid-template-columns: 1fr; }
+    .insp-banner { gap: 20px; }
+    .insp-item img { width: 54px; height: 54px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .page-wrap { animation: none; }
+    .enter-circle { transition: none; transform: scale(0); }
+}

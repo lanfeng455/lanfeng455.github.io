@@ -2,6 +2,26 @@
    回忆录管理
 ========================================================= */
 
+.privacy-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: .1em;
+    color: var(--text-dim);
+    white-space: nowrap;
+}
+
+.privacy-badge svg {
+    width: 13px;
+    height: 13px;
+    color: var(--blue);
+}
+
 .admin-main {
     width: min(1100px, 94vw);
     margin: 0 auto;
@@ -40,9 +60,10 @@
     grid-template-columns: 180px minmax(0, 1fr);
     gap: 18px;
     padding: 14px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--panel-solid);
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: var(--white);
+    box-shadow: var(--shadow);
 }
 
 .admin-card__media {
@@ -50,8 +71,9 @@
     display: block;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: 4px;
-    background: #080a0f;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--paper);
 }
 
 .admin-card__media img {
@@ -65,7 +87,9 @@
     place-items: center;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle at 50% 40%, rgba(154, 183, 255, .12), transparent 62%), #10131a;
+    background:
+        radial-gradient(circle at 50% 40%, var(--blue-soft), transparent 62%),
+        var(--paper);
     color: var(--blue);
     font-size: 26px;
 }
@@ -75,14 +99,14 @@
     top: 8px;
     right: 8px;
     padding: 4px 7px;
-    border: 1px solid rgba(255, 255, 255, .16);
+    border: 1px solid var(--line-strong);
     border-radius: 999px;
-    background: rgba(8, 10, 15, .6);
+    background: rgba(255, 253, 248, .88);
     backdrop-filter: blur(6px);
     font-family: var(--sans);
     font-size: 7px;
     letter-spacing: .14em;
-    color: rgba(255, 255, 255, .7);
+    color: var(--ink);
 }
 
 .admin-card__body {
@@ -123,17 +147,17 @@
 }
 
 .admin-card__status--pending {
-    border-color: rgba(232, 207, 162, .4);
+    border-color: rgba(168, 131, 74, .45);
     color: var(--warm);
 }
 
 .admin-card__status--approved {
-    border-color: rgba(154, 183, 255, .45);
+    border-color: rgba(0, 47, 167, .4);
     color: var(--blue);
 }
 
 .admin-card__status--rejected {
-    border-color: rgba(255, 255, 255, .16);
+    border-color: var(--line-strong);
     color: var(--text-dim);
 }
 
@@ -167,7 +191,7 @@
 .admin-status {
     padding: 64px 20px;
     border: 1px dashed var(--line-strong);
-    border-radius: 6px;
+    background: rgba(255, 253, 248, .4);
     text-align: center;
 }
 
