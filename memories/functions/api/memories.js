@@ -7,6 +7,10 @@ export async function onRequestGet({ request, env }) {
         return error("请先通过好友验证", 401);
     }
 
+    if (!env.DB) {
+        return error("D1 binding DB 未配置，请在 Worker 的 Bindings 里添加 DB", 500);
+    }
+
     try {
         const { results } = await env.DB.prepare(
             `SELECT id, author, message, media_key, poster_key, media_type, taken_at, created_at
@@ -29,7 +33,13 @@ export async function onRequestGet({ request, env }) {
                 createdAt: row.created_at
             }))
         });
-    } catch {
+    } catch (err) {
+        console.error("GET /api/memories failed", err);
+
+        if (String(err?.message || "").includes("no such table")) {
+            return error("D1 表 memories 不存在，请在 memories-db 执行 schema.sql", 500);
+        }
+
         return error("读取回忆失败", 500);
     }
 }

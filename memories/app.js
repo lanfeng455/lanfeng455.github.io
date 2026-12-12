@@ -177,12 +177,12 @@ async function loadAndRender() {
 
     const result = await loadMemories();
 
-    if (!result) {
-        showLoadError();
+    if (!result || result.error) {
+        showLoadError(result?.status);
         return;
     }
 
-    memories = result;
+    memories = result.items;
     updateStats();
     renderAll();
 }
@@ -195,16 +195,18 @@ async function loadMemories() {
         });
 
         if (!response.ok) {
-            return null;
+            return { error: true, status: response.status };
         }
 
         const data = await response.json();
 
-        return Array.isArray(data.items)
-            ? data.items.map(normalizeMemory)
-            : null;
+        if (!Array.isArray(data.items)) {
+            return { error: true, status: response.status };
+        }
+
+        return { items: data.items.map(normalizeMemory) };
     } catch {
-        return null;
+        return { error: true, status: 0 };
     }
 }
 
@@ -459,17 +461,27 @@ function showLoading() {
     if (timelineCount) timelineCount.textContent = "…";
 }
 
-function showLoadError() {
-    const status = $("#album-status");
+function showLoadError(httpStatus) {
+    const statusBox = $("#album-status");
     const grid = $("#album-grid");
     const empty = $("#album-empty");
     const albumCount = $("#album-count");
     const timelineCount = $("#timeline-count");
 
-    if (status) {
-        status.hidden = false;
-        status.innerHTML = `
-            <p>无法加载回忆。请确认已通过好友验证，或稍后重试。</p>
+    const messages = {
+        401: "登录状态失效，或接口没有经过 Cloudflare Access。请刷新页面；如果仍然出现，请检查 Worker 的 Access 设置。",
+        403: "当前邮箱没有访问权限。请确认你的邮箱在 Access 策略里。",
+        404: "接口地址不存在，请检查 Worker 是否部署成功。",
+        500: "后端连接失败。请检查 Worker 的 DB / MEDIA 绑定和 D1 表。",
+        0: "无法连接服务器，请稍后重试。"
+    };
+
+    const message = messages[httpStatus] || `加载失败（HTTP ${httpStatus || "未知"}）。`;
+
+    if (statusBox) {
+        statusBox.hidden = false;
+        statusBox.innerHTML = `
+            <p>${escapeHtml(message)}</p>
             <button class="btn btn--ghost" type="button" id="album-retry">重试</button>
         `;
     }
