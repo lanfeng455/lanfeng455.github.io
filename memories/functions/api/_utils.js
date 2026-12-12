@@ -58,9 +58,27 @@ export function getAccessEmail(request, env) {
     return null;
 }
 
+/**
+ * 管理员邮箱支持多个，用英文/中文逗号、分号或空白分隔。
+ * 例如：ADMIN_EMAIL=owner@163.com,backup@qq.com
+ * 也兼容只填一个邮箱的旧配置。
+ */
 export function isAdmin(email, env) {
-    if (!email || !env.ADMIN_EMAIL) return false;
-    return email.trim().toLowerCase() === String(env.ADMIN_EMAIL).trim().toLowerCase();
+    if (!email) return false;
+
+    const configured = [env.ADMIN_EMAIL, env.ADMIN_EMAILS]
+        .filter(Boolean)
+        .join(",")
+        .trim();
+
+    if (!configured) return false;
+
+    const admins = configured
+        .split(/[,;，\s]+/)
+        .map(value => value.trim().toLowerCase())
+        .filter(Boolean);
+
+    return admins.includes(email.trim().toLowerCase());
 }
 
 export function getClientIp(request) {

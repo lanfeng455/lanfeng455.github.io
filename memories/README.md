@@ -84,6 +84,7 @@ memories/
 │     ├─ _utils.js            # Access 身份、校验、哈希等
 │     ├─ memories.js          # GET 已通过审核的回忆
 │     ├─ submit.js            # POST 投稿
+│     ├─ whoami.js            # GET 当前 Access 邮箱 / 管理员诊断
 │     ├─ media/[key].js       # GET 私有媒体（支持 Range）
 │     └─ admin/
 │        ├─ list.js           # GET 审核列表
@@ -131,6 +132,7 @@ memories/
   - R2 bucket：变量名 `MEDIA`，选择 `memories-media`。
 - **Settings → Variables and Secrets**：
   - `ADMIN_EMAIL`：你的邮箱，例如 `you@example.com`（加密 secret）。
+    - 支持多个管理员，用逗号分隔，例如 `owner@163.com,backup@qq.com`。
   - `ENVIRONMENT`：`production`（普通变量）。
 - **添加绑定或变量后，必须重新部署**（Deployments → Retry deployment），否则不生效。
 
