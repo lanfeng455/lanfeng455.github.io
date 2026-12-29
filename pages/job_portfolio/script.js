@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!isOpen) {
         // 展开：以内容真实高度驱动 height 过渡
-        const targetH = inner.scrollHeight;
+        const targetH = inner.offsetHeight;
         detail.classList.add("is-open");
         card.setAttribute("aria-expanded", "true");
         detail.setAttribute("aria-hidden", "false");
