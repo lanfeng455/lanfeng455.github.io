@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4efe4">
+  <title>建筑学到关卡设计 01 关卡设计的三个目标 · 澜莓凤梨酥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="reading.css?v=2">
+</head>
+<body class="article-page">
+
+  <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+
+  <header class="article-topbar">
+    <div class="article-topbar-inner">
+      <a href="../essays.html" class="article-back">← 文学馆</a>
+      <span class="article-topbar-brand">澜莓凤梨酥 · 写作存档</span>
+      <span class="article-topbar-meta">GAME DESIGN NOTES · NO. 03</span>
+    </div>
+  </header>
+
+  <main class="article-shell">
+
+    <header class="article-masthead">
+      <div class="masthead-kicker">
+        <span class="kicker-tag">读书笔记</span>
+        <span class="kicker-rule"></span>
+        <span class="kicker-meta">GAME DESIGN NOTES · NO. 03</span>
+      </div>
+
+      <h1 class="article-headline">建筑学到关卡设计 01 关卡设计的三个目标</h1>
+
+      <p class="article-deck">《An Architectural Approach to Level Design》 第 2 章 第 1 部分</p>
+
+      <div class="article-byline">
+        <span><b>文</b> 澜莓凤梨酥</span>
+        <span><b>书</b> 《An Architectural Approach to Level Design》 · Christopher W. Totten</span>
+        <span><b>章</b> 第 2 章 第 1 部分</span>
+        <span><b>日期</b> 2026.12</span>
+      </div>
+    </header>
+
+    <div class="article-grid">
+
+      <article class="article-body">
+<h2 id="概述">概述</h2>
+<p>这篇文章本来是想从地图的垂直性（Verticality）设计入手的，但是可惜The Level Design Book在这一节所讲述的信息少之又少，甚至有部分例子只是留了一个占位符，还没有把内容填进来。于是转向阅读更权威的An Architectural Approach to Level Design（Christopher W. Totten）这本书。</p>
+<p>这本书从建筑学（Architecture）的角度，对关卡设计的全流程做了更加详尽（高达600页）的介绍。不过它没有像The Level Design Book一样，把垂直性单独列为一个小节，而是把它作为一种视点，融入到许多单元中。我想，在我读完这本宏伟巨作之后，应该能够整理出一些关于垂直性的设计心得。不过在此之前，如果把我的阅读心得给记录下来，不仅不会白瞎了这些知识，又能充分利用前期投入的时间，还能让后面整理内容的时候更有条理。所以就开新坑了。</p>
+<p>作为开场，我们就从第二章Drawing for Level Designers开始。这章虽然主要介绍的是各种关卡设计工具（Level Design Tools），但是在讲解那些图表之前，还花了几页篇幅强调了关卡设计的目标。我认为在关卡设计的过程中，要是能够时刻牢记这些目标，可能会比画出好看的透视图更有帮助，特别是对于我这种非美术背景出身的人来说。所以这篇文章会讨论关于设计目标这种偏理论的东西，而下一篇文章，我们会去像写文献综述一样列举出那些常用的设计工具，包括平面图、剖面图等等许多内容。</p>
+<p>写到这边已经写了500字（相当于三分之一的123）了。可能是太久没有写这类文章，导致掺杂了过多关于个人的激情在里面。不过不要担心，我想估计下一篇文章开始，这种热情就会消失了。</p>
+<h2 id="meaning-is-all-you-need">Meaning Is All You Need</h2>
+<p>关卡设计是什么？我之前会回答说：“关卡设计是关于玩家体验的设计。”</p>
+<p>这样回答我认为没什么问题，但是似乎又有些过于笼统。虽然它强调了玩家的核心作用（人本思想），但它涵盖了玩家哪些方面的体验，又需要从哪些方面进行设计？
+在本书里，作者给关卡设计下了这样的定义：</p>
+<blockquote>
+<p>… (Level design is) the thoughtful execution of gameplay into gamespace for players to dwell in.
+（关卡设计将游戏玩法融合到游戏空间中，并让玩家投入于它。）</p>
+</blockquote>
+<p>再进一步解释的话，Gameplay是游戏的核心，但GameSpace才是直接与玩家进行交互的对象。GameSpace可以提供两个方面的内容：源于环境的叙事（Narratives）和源于机制（Mechanics）的关卡。当我们说设计一个关卡的时候，我们在做的是把玩法（或玩法的一部分）安排到一片游戏空间里，使得它具有意义，并且从这种意义中产生某种特定的玩家体验。</p>
+<p>Christopher把关卡设计的目标归类为三个核心要点：<strong>调整玩家行为（Adjusting Player Behavior）、传递意义（Transmitting Meaning）和超空间（Augmentation of Space）</strong>。</p>
+<h2 id="要点一-关卡的首要目的是教玩家玩游戏-并让他们乐在其中">要点一、关卡的首要目的是教玩家玩游戏，并让他们乐在其中</h2>
+<p>从交互设计的角度来看，关卡设计在做的事情，是修改、引导玩家的心智模型（Mental Model），让玩家能够理解设计者预设的通关逻辑，并且找到解决问题的行为方法。</p>
+<p>关卡必然与某个或某些Gameplay相关。一个关卡可以让玩家学会一种行为，或者让玩家熟悉一种行为。设计者所期待的是，当玩家找到通关的玩法后，能够获得一定的成就感。在Level Design: Concept, Theory, and Practice一书中，将关卡的门（Gate）称作技能门（Skill Gate），我认为是非常恰当的。类似的描述也能在The Level Design Book里见到，技能门并不一定要是显性的门，只要它能够阻挡玩家正常前进，并且玩家能够通过某种特定的行为（“钥匙”）通过它，那么都可以称为门。</p>
+<p>在终焉之莉莉（ENDER LILIES: Quietus of the Knights）中，当玩家在悬崖村打败老战士格落特后，会获得【巨人的铁锤】，此后通过从高处下砸的行为，可以打破【脆弱的地面】，进而打通捷径或得到奖励箱（即时反馈）。
+我们把这样的【脆弱的地面】叫做一个技能门。</p>
+<figure class="article-figure">
+  <img src="images/终焉莉莉脆地面.jpg" alt="《终焉之莉莉》使用巨人的铁锤打破脆弱地面" loading="lazy">
+  <figcaption>《终焉之莉莉》使用巨人的铁锤打破脆弱地面</figcaption>
+</figure>
+<p>除了按照设计者预定的顺序和方式完成挑战外，关卡设计也可以（甚至是鼓励）玩家发挥自己的主观能动性，去用一些非预期的解法通关。设计者能够利用空间结构、游戏机制和规则建立一套可供玩家理解的可能性空间（Possibility Space），而玩家在这套可能性空间里，可能会找到非常规的解决方案。这与近年来被津津乐道的“涌现”类似，但并不完全等同。后者更强调多个系统与规则在相互作用中产生设计者难以逐一预设的行为与结果。</p>
+<p>关卡设计需要在可控性与开放性之间取得平衡。设计者需要帮助玩家建立和修正正确的心智模型，使其理解游戏规则并掌握必要的行为，同时也应该为玩家保留利用可能性空间进行自主探索和创造的机会。</p>
+<h2 id="要点二-关卡传递意义">要点二、关卡传递意义</h2>
+<p>基于普遍把游戏机制（Ludology）和叙事能力（Narratology）平等对待的共识下，我们说游戏是由<strong>有规则的系统和有意义的结构</strong>共同组成的。</p>
+<p>游戏的对话、艺术、象征手法中的叙事描述符（Narrative Descriptors）与关卡的形式（规则）和结构元素（几何形状）相互作用。更直接点说，在我接触的许多AI游戏，以及新手时期的考核作品中，看不到关卡所传递的意义。他们倾向于把叙事与机制分开，期待玩家通过阅读大量的文本来认识他们的世界观。这样的话，为什么不直接写小说呢？</p>
+<p>关卡是<strong>修辞的系统体系（Systems of Rhetoric）</strong>，通过<strong>玩家行为与游戏规则</strong>之间的因果关系，以及<strong>关卡本身的视觉设计</strong>来辅助文本的叙事。关于关卡的叙事性，我一般习惯把它称作游戏的<strong>“隐性叙事”</strong>，与文字的“显性叙事”相呼应。</p>
+<p>在隐性叙事上，我认为任天堂的马里奥奥德赛是数一数二的。在优化关卡叙事的时候，可以把自己假设为一个不识字的玩家。思考我会有什么样的【行为】，我的行为是否能获得即时的【反馈】，以及我能不能基于物理直觉或先验知识，在合理的试错次数下解开【技能门】。</p>
+<figure class="article-figure">
+  <img src="images/奥德赛.jpg" alt="《马里奥奥德赛》非文字的关卡提示" loading="lazy">
+  <figcaption>《马里奥奥德赛》非文字的关卡提示</figcaption>
+</figure>
+<h2 id="要点三-超空间">要点三、超空间</h2>
+<p><strong>“超空间”</strong>是对原文Augmentation of Space的意译，直译为<strong>空间的扩展或增强</strong>。</p>
+<p>超空间探讨的是<strong>游戏世界以外的空间</strong>，或者<strong>游戏世界延展其本身而出现的意义</strong>。</p>
+<p>前者“游戏世界以外的空间”与增强现实（AR）的效果类似，一般指向游戏的UI、HUD等<strong>操作面板层级</strong>的元素。这些元素能够让玩家更直观地理解当前的游戏数据，帮助他们进行资源管理、流程控制等各种操作。后者强调让空间本身作为一种范式（Pattern），形成一套<strong>游戏自己的视觉语言</strong>。比方说《控制·终极合辑》的安全屋、存档点（控制点），或者《终焉之莉莉》的Boss房，都维护着自己的一套设计规则，即使当玩家处于不同楼层、不同环境，还是能快速识别出房间的作用。</p>
+<p>再比方说《象形之森》里，将可推动字形都标为红色的设计，也能帮助玩家识别可用的字符，避免在全部由文字组成的地图里快速感到厌倦。超空间其本身实际就关乎玩家体验的设计，一些信息由建筑（物体）本身就能给出，不需要把所有东西都事无巨细地写成文字。</p>
+<figure class="article-figure">
+  <img src="images/控制控制点.jpg" alt="《控制·终极合辑》的控制点，由围成圆形的打光设备+中间高亮点组成" loading="lazy">
+  <figcaption>《控制·终极合辑》的控制点，由围成圆形的打光设备+中间高亮点组成</figcaption>
+</figure>
+<!--
+写作速查：
+- 标题：## 小节标题（会自动生成目录和编号）
+- 摘录：> 引述内容（跨段可加一行单独的 >）
+- 编号笔记：:::note 01 标题 ... :::
+- 案例卡片：:::case 标题 ... :::（可以嵌在 note 里）
+- 图片：![图注](images/xxx.jpg)（图片放到 pages/articles/images/）
+- 加粗：**文字**
+- 分隔线：---
+- 生成页面：python tools/build_articles.py
+-->
+
+        <footer class="article-footer">
+          <p class="article-signature">—— 澜莓凤梨酥 编写 ——</p>
+          <a href="../essays.html" class="article-back-bottom">← 回到文学馆</a>
+        </footer>
+      </article>
+
+      <aside class="article-sidebar">
+        <div class="issue-stamp">
+          <span class="issue-label">读书笔记</span>
+          <strong class="issue-no">No. 03</strong>
+          <span class="issue-date">2026.12</span>
+        </div>
+
+        <div class="toc-box">
+          <div class="toc-label">目录 / INDEX</div>
+          <ul class="toc-list">
+          <li><a href="#概述">概述</a></li>
+          <li><a href="#meaning-is-all-you-need">Meaning Is All You Need</a></li>
+          <li><a href="#要点一-关卡的首要目的是教玩家玩游戏-并让他们乐在其中">要点一、关卡的首要目的是教玩家玩游戏，并让他们乐在其中</a></li>
+          <li><a href="#要点二-关卡传递意义">要点二、关卡传递意义</a></li>
+          <li><a href="#要点三-超空间">要点三、超空间</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var bar = document.getElementById('readingProgress');
+      if (!bar) return;
+      function update() {
+        var root = document.documentElement;
+        var max = root.scrollHeight - root.clientHeight;
+        var progress = max > 0 ? (root.scrollTop / max) * 100 : 0;
+        bar.style.width = progress + '%';
+      }
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+    })();
+  </script>
+
+</body>
+</html>
