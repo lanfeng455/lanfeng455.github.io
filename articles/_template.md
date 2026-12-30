@@ -7,7 +7,7 @@ author: 澜莓凤梨酥
 book: An Architectural Approach to Level Design
 book_author: Christopher W. Totten
 chapter: 第 2 章 第 2 部分
-date: {{date}}
+date: "{{date}}"
 issue: "04"
 slug: {{slug}}
 listed: true

@@ -7,7 +7,7 @@ author: 澜莓凤梨酥
 book: Rules of Play
 book_author: Katie Salen and Eric Zimmerman
 chapter: 第 1 章 第 1 部分
-date: 2026.07
+date: "2026.07"
 issue: "01"
 slug: article_game_design_1
 portrait: images/meme1.png
