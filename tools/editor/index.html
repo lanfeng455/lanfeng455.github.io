@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章编辑器 · 澜莓凤梨酥</title>
+  <link rel="stylesheet" href="/assets/editor.css">
+</head>
+<body>
+
+  <header class="ed-topbar">
+    <div class="brand">
+      <strong>文章编辑器</strong>
+      <span>WRITING DESK</span>
+    </div>
+    <div class="doc-meta">
+      <span class="doc-title" id="docTitle">选择或新建一篇文章</span>
+      <span class="doc-file" id="docFile"></span>
+    </div>
+    <div class="top-actions">
+      <span class="save-state" id="saveState"><i></i><span id="saveStateText">就绪</span></span>
+      <button class="btn btn-ghost" id="btnSaveTop" type="button" title="仅保存 Markdown（Ctrl+S 为保存并生成）">保存</button>
+      <button class="btn btn-primary" id="btnBuildTop" type="button" title="保存并生成页面与目录（Ctrl+S）">保存并生成</button>
+      <a class="btn btn-link" id="btnView" href="#" target="_blank" rel="noopener" hidden>查看页面 ↗</a>
+    </div>
+  </header>
+
+  <main class="ed-layout">
+
+    <aside class="ed-side">
+      <section class="side-block">
+        <div class="side-head">
+          <span>文章</span>
+          <button class="mini-btn" id="btnNew" type="button">＋ 新建</button>
+        </div>
+        <ul class="article-list" id="articleList"></ul>
+      </section>
+      <section class="side-block side-images">
+        <div class="side-head">
+          <span>图片库</span>
+          <span class="side-head-actions">
+            <button class="mini-btn mini-btn-icon" id="btnRefreshImages" type="button" title="重新扫描图片文件夹">↻</button>
+            <button class="mini-btn" id="btnPickImage" type="button">＋ 上传</button>
+          </span>
+        </div>
+        <p class="side-tip">点击缩略图插入引用；拖进编辑区或粘贴截图上传；文件夹里新增的图片会自动刷新</p>
+        <div class="image-grid" id="imageGrid"></div>
+      </section>
+    </aside>
+
+    <section class="ed-pane ed-editor" id="editorPane">
+      <div class="toolbar">
+        <button class="tool-btn" data-action="h2" type="button" title="插入小节标题">H2 标题</button>
+        <button class="tool-btn" data-action="bold" type="button" title="加粗">B 加粗</button>
+        <button class="tool-btn" data-action="quote" type="button" title="引用 / 原文摘录">❝ 引用</button>
+        <button class="tool-btn" data-action="hr" type="button" title="分割线">— 分割线</button>
+        <span class="tool-sep"></span>
+        <button class="tool-btn" data-action="note" type="button" title="插入编号笔记块">笔记块</button>
+        <button class="tool-btn" data-action="case" type="button" title="插入案例卡片">案例块</button>
+        <span class="tool-sep"></span>
+        <button class="tool-btn" data-action="image" type="button" title="选择图片上传并插入">图片</button>
+      </div>
+      <textarea id="editor" spellcheck="false" autocomplete="off" placeholder="从左侧选择文章，或点击「新建」开始写作…"></textarea>
+      <div class="editor-drop-hint" aria-hidden="true">松开上传图片，并插入到光标处</div>
+      <footer class="editor-foot">
+        <span id="charCount">0 字符</span>
+        <span>支持拖拽 / 粘贴图片 · Ctrl+S 保存并生成</span>
+      </footer>
+    </section>
+
+    <section class="ed-pane ed-preview">
+      <div class="preview-bar">
+        <span class="preview-title">实时预览</span>
+        <span class="preview-status" id="previewStatus">等待编辑</span>
+      </div>
+      <iframe id="previewFrame" title="文章预览"></iframe>
+    </section>
+
+  </main>
+
+  <div class="modal-overlay" id="newModal" hidden>
+    <form class="modal" id="newForm" autocomplete="off">
+      <header class="modal-head">
+        <div>
+          <h2>新建文章</h2>
+          <p>会从模板生成 articles/&lt;slug&gt;.md，创建后可在编辑器里继续修改 front matter</p>
+        </div>
+        <button class="modal-close" type="button" id="btnCloseModal" aria-label="关闭">×</button>
+      </header>
+      <div class="form-grid">
+        <label class="field field-full">
+          <span>文章标题 <b>*</b></span>
+          <input name="title" id="newTitle" required placeholder="例如：建筑学到关卡设计 02 关卡设计工具">
+        </label>
+        <label class="field field-full">
+          <span>副标题 / 书籍章节摘要 deck</span>
+          <input name="deck" placeholder="《书名》第 2 章 第 2 部分">
+        </label>
+        <label class="field">
+          <span>文件名 slug <b>*</b></span>
+          <input name="slug" required pattern="[a-z0-9][a-z0-9_-]*" placeholder="article_game_design_5">
+        </label>
+        <label class="field">
+          <span>日期</span>
+          <input name="date" placeholder="2027.01">
+        </label>
+        <label class="field">
+          <span>书籍 book</span>
+          <input name="book">
+        </label>
+        <label class="field">
+          <span>书籍作者 book_author</span>
+          <input name="book_author">
+        </label>
+        <label class="field">
+          <span>章节 chapter</span>
+          <input name="chapter">
+        </label>
+        <label class="field">
+          <span>栏目 category</span>
+          <input name="category">
+        </label>
+        <label class="field">
+          <span>期号 issue</span>
+          <input name="issue" placeholder="05">
+        </label>
+        <label class="field">
+          <span>排序 order</span>
+          <input name="order" type="number" min="0" step="1">
+        </label>
+        <label class="field field-full">
+          <span>Kicker（页眉小标签）</span>
+          <input name="kicker" placeholder="GAME DESIGN NOTES">
+        </label>
+      </div>
+      <p class="form-error" id="newFormError" hidden></p>
+      <footer class="modal-foot">
+        <button class="btn btn-ghost-dark" type="button" id="btnCancelModal">取消</button>
+        <button class="btn btn-primary" type="submit" id="btnCreate">创建并开始写</button>
+      </footer>
+    </form>
+  </div>
+
+  <input type="file" id="filePicker" accept="image/*" multiple hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/editor.js"></script>
+</body>
+</html>

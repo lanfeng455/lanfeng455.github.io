@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4efe4">
+  <title>建筑学到关卡设计 02 关卡设计相关的图表 · 澜莓凤梨酥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="reading.css?v=3">
+</head>
+<body class="article-page">
+
+  <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+
+  <header class="article-topbar">
+    <div class="article-topbar-inner">
+      <a href="../essays.html" class="article-back">← 文学馆</a>
+      <span class="article-topbar-brand">澜莓凤梨酥 · 写作存档</span>
+      <span class="article-topbar-meta">GAME DESIGN NOTES · NO. 04</span>
+    </div>
+  </header>
+
+  <main class="article-shell">
+
+    <header class="article-masthead">
+      <div class="masthead-kicker">
+        <span class="kicker-tag">读书笔记</span>
+        <span class="kicker-rule"></span>
+        <span class="kicker-meta">GAME DESIGN NOTES · NO. 04</span>
+      </div>
+
+      <h1 class="article-headline">建筑学到关卡设计 02 关卡设计相关的图表</h1>
+
+      <p class="article-deck">《An Architectural Approach to Level Design》第 2 章 第 2 部分</p>
+
+      <div class="article-byline">
+        <span><b>文</b> 澜莓凤梨酥</span>
+        <span><b>书</b> 《An Architectural Approach to Level Design》 · Christopher W. Totten</span>
+        <span><b>章</b> 第 2 章 第 2 部分</span>
+        <span><b>日期</b> 2027.01</span>
+      </div>
+    </header>
+
+    <div class="article-grid">
+
+      <article class="article-body">
+<h2 id="概述">概述</h2>
+<p>在正文开始之前，先祝大家新年快乐。
+这篇文章是关于《An Architectural Approach to Level Design》的第二章（Drawing For Level Designers）的第二小节的读书心得。
+我们将会基于原文的信息，结合实际设计的绘图经验，对核心要点进行总结。</p>
+<h2 id="核心总结">核心总结</h2>
+<div class="note-item">
+  <div class="note-number">01</div>
+  <div class="note-content">
+    <h3>从建筑学的绘图出发（Types of Architectural Drawings）</h3>
+<p>建筑师通过绘图的方式，在2D的平面上作画，来尽量还原3D的场景样貌。
+侧重点不同，绘图的方式也会不同，由此诞生了五种重要的画法。但由于立面图（Elevation）更多属于概念美术的范畴，故在此不做展开。如有需要，请阅读原文。</p>
+<div class="case-card">
+  <h4>平面图（Plan）</h4>
+<p>平面图通过<strong>鸟瞰</strong>的角度，展示一片区域里<strong>物体的空间关系</strong>，以及<strong>每个物体的尺寸</strong>。</p>
+<p>平面图在日常生活中最为常见，比方说户型图、逃生通道图，以及许多3D游戏的小地图。</p>
+<figure class="article-figure">
+  <div class="article-figure-frame">
+    <img src="images/平面图1.jpg" alt="一种贴近实际的平面图画法，用更深更粗的线条表示墙面，用更细的线条表示物体" loading="lazy">
+  </div>
+  <figcaption>一种贴近实际的平面图画法，用更深更粗的线条表示墙面，用更细的线条表示物体</figcaption>
+</figure>
+<p>此外，将<strong>平面图与符号语言（排线、颜色、图案等）</strong>进行结合，可以让它传达更多的含义。</p>
+<figure class="article-figure">
+  <div class="article-figure-frame">
+    <img src="images/平面图2.jpg" alt="用平面图表示公共/私人空间关系的例图，其中排线的密度表示玩家的密度" loading="lazy">
+  </div>
+  <figcaption>用平面图表示公共/私人空间关系的例图，其中排线的密度表示玩家的密度</figcaption>
+</figure>
+</div>
+<div class="case-card">
+  <h4>剖面图（Section）</h4>
+<p>剖面图展示一片区域<strong>无透视（正交）的侧面视图</strong>，同时也包括切割后，后方可能出现的物体的视图。
+剖面图经常和平面图一起使用，来描述关卡的三维空间。它能够补足平面图缺少高度信息的缺点。</p>
+<figure class="article-figure">
+  <div class="article-figure-frame">
+    <img src="images/剖面图.jpg" alt="剖面图" loading="lazy">
+  </div>
+  <figcaption>剖面图</figcaption>
+</figure>
+</div>
+<div class="case-card">
+  <h4>轴测图（Axonometric）</h4>
+<p>轴测图能够将平面图和剖面图的信息组合成一张图。它一般是将一个3D场景<strong>旋转30度或45度</strong>来绘制的。纪念碑谷就是一种典型的轴测视角的游戏。不过虽然轴测图看起来很直观，但是绘制它的难度远高于分开绘制平面图和剖面图。所以还是见仁见智吧。</p>
+<figure class="article-figure">
+  <div class="article-figure-frame">
+    <img src="images/轴测图.jpg" alt="一种融合了平面图、剖面图并带有物体信息的轴测图实例" loading="lazy">
+  </div>
+  <figcaption>一种融合了平面图、剖面图并带有物体信息的轴测图实例</figcaption>
+</figure>
+</div>
+<div class="case-card">
+  <h4>透视图（Perspective）</h4>
+<p>透视图和轴测图都是展示三维空间的图，但轴测图采用的是正交视角，而透视图采用的是<strong>透视视角</strong>。这也意味着它需要考虑灭点（Vanishing Point）。</p>
+<figure class="article-figure is-scrollable">
+  <div class="article-figure-frame">
+    <img src="images/一点两点三点透视.jpg" alt="一点透视展示物体的一个侧面；二点透视展示物体的两个侧面；三点透视同理" loading="lazy">
+  </div>
+  <figcaption>一点透视展示物体的一个侧面；二点透视展示物体的两个侧面；三点透视同理</figcaption>
+</figure>
+</div>
+  </div>
+</div>
+<div class="note-item">
+  <div class="note-number">02</div>
+  <div class="note-content">
+    <h3>之于关卡设计的作图（Notation Methods for Level Design）</h3>
+<p>游戏空间除了体积大小、材质风格等可以通过上述绘图方法表示的信息，还有不同于现实建筑，具有它<strong>“非物理”</strong>的特性。“非物理”特性包括玩家的动线、逻辑链，以及关卡的节奏安排等。我们需要有更多的图表绘制方法，来阐明这些更抽象的细节。</p>
+<div class="case-card">
+  <h4>邻近关系图（Proximity Diagram）</h4>
+<p>邻近关系图是一种高度抽象的地图房间示意图。它把<strong>房间抽象为圆或椭圆</strong>，并把<strong>房间之间的路径抽象为两条线段</strong>。圆的大小表示房间的大小，线段之间的距离表示这段路径被走过的频率（原文表述为路径的重要性）。</p>
+<figure class="article-figure is-scrollable">
+  <div class="article-figure-frame">
+    <img src="images/临近关系图.jpg" alt="一张临近关系图的例子" loading="lazy">
+  </div>
+  <figcaption>一张临近关系图的例子</figcaption>
+</figure>
+</div>
+<div class="case-card">
+  <h4>流程图（Flow Charts）</h4>
+<p>流程图用来近似/穷举玩家在游玩时的思维链。它将<strong>一个关卡的游玩过程</strong>抽象为<strong>事件节点和条件节点</strong>。事件指的是<strong>场景的变化或玩家的行为</strong>，条件节点指的是<strong>场景需要玩家处于某种状态、做出某种动作、获得某种道具，或者指玩家需要做出某种选择的时刻</strong>。一般把“玩家进入关卡”作为一份流程图的起点（Start Node）。与软件开发中的流程图不同的是，并不一定要事无巨细地描写游戏的每一步变化，只需要写清楚一个关卡的关键节点即可。</p>
+<figure class="article-figure is-scrollable">
+  <div class="article-figure-frame">
+    <img src="images/超级马里奥兄弟流程图.jpg" alt="超级马里奥兄弟的初始关卡流程图" loading="lazy">
+  </div>
+  <figcaption>超级马里奥兄弟的初始关卡流程图</figcaption>
+</figure>
+</div>
+<div class="case-card">
+  <h4>Mark Brown 的 Boss Keys 图</h4>
+<blockquote>
+<p>在关于2001年Game Boy Color《塞尔达传说：神谕》游戏的视频中，布朗开发了一种被他称为“客观且通用”的方法来绘制这些空间。每个迷宫图都类似于流程图，在迷宫的<strong>入口和出口</strong>之间绘制一条直线的<strong>关键路径</strong>。接下来，在关键路径上会标出该路径上存在的锁的数量。从这条关键路径分支出来的是<strong>带有钥匙的子路径</strong>。再往上则是序列中存在谜题或重大障碍（如需要特殊物品的开关等）阻碍玩家前进的地方。在特殊情况下，如果特定迷宫的障碍阻碍了玩家的前进，这些障碍会被视为<strong>独特的锁</strong>：用与锁相同的符号绘制，但标签是障碍的名称，而不是钥匙孔符号。</p>
+</blockquote>
+<p>Boss Keys 图不仅能够用来制作箱庭类的解谜游戏，也可以用于动作类游戏、类银河恶魔城游戏等各种地方。我们认为，它的优势在于把地图抽象为流程图的样式，将房间职能与空间关系结合在同一张图里。更重要的是，它真的很好画。</p>
+<figure class="article-figure is-scrollable">
+  <div class="article-figure-frame">
+    <img src="images/BossKeys.jpg" alt="BossKeys风格的动作游戏设计图，其中蓝色为关键路径、红色为子路径、黄色为谜题和障碍（Boss房间）" loading="lazy">
+  </div>
+  <figcaption>BossKeys风格的动作游戏设计图，其中蓝色为关键路径、红色为子路径、黄色为谜题和障碍（Boss房间）</figcaption>
+</figure>
+</div>
+  </div>
+</div>
+
+        <footer class="article-footer">
+          <p class="article-signature">—— 澜莓凤梨酥 编写 ——</p>
+          <a href="../essays.html" class="article-back-bottom">← 回到文学馆</a>
+        </footer>
+      </article>
+
+      <aside class="article-sidebar">
+        <div class="issue-stamp">
+          <span class="issue-label">读书笔记</span>
+          <strong class="issue-no">No. 04</strong>
+          <span class="issue-date">2027.01</span>
+        </div>
+
+        <div class="toc-box">
+          <div class="toc-label">目录 / INDEX</div>
+          <ul class="toc-list">
+          <li><a href="#概述">概述</a></li>
+          <li><a href="#核心总结">核心总结</a></li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var bar = document.getElementById('readingProgress');
+      if (!bar) return;
+      function update() {
+        var root = document.documentElement;
+        var max = root.scrollHeight - root.clientHeight;
+        var progress = max > 0 ? (root.scrollTop / max) * 100 : 0;
+        bar.style.width = progress + '%';
+      }
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+    })();
+  </script>
+
+</body>
+</html>

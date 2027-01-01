@@ -21,6 +21,7 @@ import datetime as dt
 import html
 import re
 import sys
+import urllib.parse
 from pathlib import Path
 from string import Template
 
@@ -116,6 +117,96 @@ def md_to_html(text: str) -> str:
     return make_markdown().convert(text).strip()
 
 
+def get_image_size(path: Path) -> tuple[int, int] | None:
+    """读取图片宽高（支持 PNG / JPEG / GIF / WebP，不依赖 Pillow）。"""
+    try:
+        with path.open("rb") as f:
+            head = f.read(32)
+            if head.startswith(b"\x89PNG\r\n\x1a\n") and len(head) >= 24:
+                return (
+                    int.from_bytes(head[16:20], "big"),
+                    int.from_bytes(head[20:24], "big"),
+                )
+            if head[:6] in (b"GIF87a", b"GIF89a") and len(head) >= 10:
+                return (
+                    int.from_bytes(head[6:8], "little"),
+                    int.from_bytes(head[8:10], "little"),
+                )
+            if head[:4] == b"RIFF" and len(head) >= 12 and head[8:12] == b"WEBP":
+                f.seek(12)
+                chunk = f.read(18)
+                if len(chunk) >= 18 and chunk[:4] == b"VP8X":
+                    return (
+                        1 + int.from_bytes(chunk[12:15], "little"),
+                        1 + int.from_bytes(chunk[15:18], "little"),
+                    )
+                if len(chunk) >= 18 and chunk[:4] == b"VP8 ":
+                    data = chunk[8:]
+                    if data[3:6] == b"\x9d\x01\x2a":
+                        width = int.from_bytes(data[6:8], "little") & 0x3FFF
+                        height = int.from_bytes(data[8:10], "little") & 0x3FFF
+                        return (width, height)
+                return None
+            if head[:2] == b"\xff\xd8":
+                f.seek(2)
+                while True:
+                    byte = f.read(1)
+                    if not byte:
+                        break
+                    if byte != b"\xff":
+                        continue
+                    marker = f.read(1)
+                    while marker == b"\xff":
+                        marker = f.read(1)
+                    if not marker:
+                        break
+                    code = marker[0]
+                    if code in (0xD8, 0xD9, 0x01) or 0xD0 <= code <= 0xD7:
+                        continue
+                    if code == 0xDA:
+                        break
+                    length_bytes = f.read(2)
+                    if len(length_bytes) < 2:
+                        break
+                    seg_len = int.from_bytes(length_bytes, "big")
+                    if seg_len < 2:
+                        break
+                    if code in (
+                        0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7,
+                        0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF,
+                    ):
+                        data = f.read(5)
+                        if len(data) < 5:
+                            break
+                        height = int.from_bytes(data[1:3], "big")
+                        width = int.from_bytes(data[3:5], "big")
+                        return (width, height)
+                    f.seek(seg_len - 2, 1)
+            return None
+    except OSError:
+        return None
+
+
+def is_scrollable_image(src: str) -> bool:
+    """判断本地图片是否需要图内滚动（宽高比小于 4:3 的竖图 / 偏方形图片）。"""
+    if not src or src.startswith("data:") or re.match(r"^(?:[a-z][a-z0-9+.-]*:)?//", src, re.I):
+        return False
+    clean = html.unescape(src).split("#", 1)[0].split("?", 1)[0]
+    clean = urllib.parse.unquote(clean)
+    try:
+        base = OUT_DIR.resolve()
+        path = (OUT_DIR / clean).resolve()
+        path.relative_to(base)
+    except (OSError, ValueError):
+        return False
+    size = get_image_size(path)
+    if not size or size[0] <= 0 or size[1] <= 0:
+        return False
+    width, height = size
+    # 宽高比 < 4/3：竖图、正方形以及偏方形图片，直接裁成 16:9 会损失过多内容
+    return width * 3 < height * 4
+
+
 def convert_standalone_images(html_text: str) -> str:
     """把独占一段的 ![]() 图片转换成带硬阴影和说明文字的 figure。"""
 
@@ -129,10 +220,13 @@ def convert_standalone_images(html_text: str) -> str:
 
         plain_alt = re.sub(r"\*\*(.+?)\*\*", r"\1", caption)
         alt_attr = html.escape(plain_alt, quote=True)
+        figure_class = "article-figure is-scrollable" if is_scrollable_image(src) else "article-figure"
 
         parts = [
-            '<figure class="article-figure">',
-            f'  <img src="{html.escape(src, quote=True)}" alt="{alt_attr}" loading="lazy">',
+            f'<figure class="{figure_class}">',
+            '  <div class="article-figure-frame">',
+            f'    <img src="{html.escape(src, quote=True)}" alt="{alt_attr}" loading="lazy">',
+            '  </div>',
         ]
         if caption:
             parts.append(f"  <figcaption>{inline_text(caption)}</figcaption>")
@@ -278,7 +372,7 @@ PAGE_TEMPLATE = Template("""<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="reading.css?v=2">
+  <link rel="stylesheet" href="reading.css?v=3">
 </head>
 <body class="article-page">
 
@@ -369,12 +463,12 @@ def build_toc(body_html: str) -> str:
     )
 
 
-def build_article(md_path: Path) -> dict:
-    raw = md_path.read_text(encoding="utf-8")
+def render_article_html(raw: str, default_slug: str = "article") -> tuple[str, dict]:
+    """把 Markdown 原文渲染成完整文章页 HTML，并返回用于列表排序的元信息。"""
     meta, body = parse_front_matter(raw)
 
-    title = meta.get("title") or md_path.stem
-    slug = meta.get("slug") or md_path.stem
+    title = meta.get("title") or default_slug
+    slug = meta.get("slug") or default_slug
     category = meta.get("category") or "文章"
     kicker = meta.get("kicker") or "GAME DESIGN NOTES"
     author = meta.get("author") or "澜莓凤梨酥"
@@ -446,20 +540,26 @@ def build_article(md_path: Path) -> dict:
         sidebar_html="\n\n".join(sidebar_parts),
     )
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out_path = OUT_DIR / f"{slug}.html"
-    out_path.write_text(page, encoding="utf-8")
-
-    result = {
+    info = {
         "slug": slug,
         "title": meta.get("list_title") or title,
         "date": date,
         "order": int(meta.get("order") or 0),
         "listed": (meta.get("listed") or "true").lower() != "false",
-        "source": md_path.name,
-        "output": out_path,
     }
-    return result
+    return page, info
+
+
+def build_article(md_path: Path) -> dict:
+    raw = md_path.read_text(encoding="utf-8")
+    page, info = render_article_html(raw, md_path.stem)
+    slug = info["slug"]
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = OUT_DIR / f"{slug}.html"
+    out_path.write_text(page, encoding="utf-8")
+
+    return {**info, "source": md_path.name, "output": out_path}
 
 
 # --------------------------------------------------------------------------
@@ -515,6 +615,26 @@ def update_essays_index(articles: list[dict]) -> None:
 
     content = count_pattern.sub(count_repl, content, count=1)
     ESSAYS_HTML.write_text(content, encoding="utf-8")
+
+
+def collect_article_meta() -> list[dict]:
+    """读取 articles/ 下所有文章的元信息，供列表排序使用。"""
+    all_meta: list[dict] = []
+    for p in sorted(ARTICLES_DIR.glob("*.md")):
+        if p.name.startswith("_"):
+            continue
+        meta, _ = parse_front_matter(p.read_text(encoding="utf-8"))
+        all_meta.append(
+            {
+                "id": p.stem,
+                "slug": meta.get("slug") or p.stem,
+                "title": meta.get("list_title") or meta.get("title") or p.stem,
+                "date": meta.get("date") or "",
+                "order": int(meta.get("order") or 0),
+                "listed": (meta.get("listed") or "true").lower() != "false",
+            }
+        )
+    return all_meta
 
 
 # --------------------------------------------------------------------------
@@ -577,21 +697,7 @@ def main() -> int:
 
         if not args.no_index:
             # 只更新单篇时，也读取全部 meta，避免列表漏掉其他文章
-            all_meta: list[dict] = []
-            for p in sorted(ARTICLES_DIR.glob("*.md")):
-                if p.name.startswith("_"):
-                    continue
-                meta, _ = parse_front_matter(p.read_text(encoding="utf-8"))
-                all_meta.append(
-                    {
-                        "slug": meta.get("slug") or p.stem,
-                        "title": meta.get("list_title") or meta.get("title") or p.stem,
-                        "date": meta.get("date") or "",
-                        "order": int(meta.get("order") or 0),
-                        "listed": (meta.get("listed") or "true").lower() != "false",
-                    }
-                )
-            update_essays_index(all_meta)
+            update_essays_index(collect_article_meta())
             print("已更新 pages/essays.html 列表")
 
         return 0
